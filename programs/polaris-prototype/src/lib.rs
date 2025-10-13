@@ -14,7 +14,7 @@ use handlers::*;
 declare_id!("HdC6LZCzYPrvj2yT23VneD49jN1mMffKHPDoy4EyMMbs");
 
 #[program]
-pub mod options_amm_poc {
+pub mod polaris_prototype {
     use super::*;
 
     /// Initialize a new liquidity pool

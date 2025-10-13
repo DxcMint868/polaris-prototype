@@ -6,7 +6,7 @@ edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "options_amm_poc"
+name = "polaris_prototype"
 
 [features]
 default = []
