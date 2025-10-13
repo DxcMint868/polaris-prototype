@@ -2,7 +2,7 @@ import { Program, BN } from "@coral-xyz/anchor";
 import { Keypair, PublicKey } from "@solana/web3.js";
 import { keccak_256 } from "@noble/hashes/sha3";
 import nacl from "tweetnacl";
-import { OffchainQuote, OffchainQuoteInput, SignedQuotePayload } from "./type";
+import { OffchainQuote, OffchainQuoteInput, SignedQuotePayload } from "./types";
 
 const ZERO_SIGNATURE: number[] = new Array(64).fill(0);
 
@@ -27,7 +27,7 @@ export function normalizeQuote(input: OffchainQuoteInput): OffchainQuote {
   return {
     version: input.version,
     buyer: input.buyer,
-    underlyingMint: input.underlyingMint,
+    underlyingAssetMint: input.underlyingAssetMint,
     strikePrice: normalizeField(input.strikePrice),
     expiryTimestamp: normalizeField(input.expiryTimestamp),
     optionType: input.optionType,

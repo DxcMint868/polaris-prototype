@@ -1,7 +1,7 @@
 {
-  "name": "@powertrade/options-amm-sdk",
+  "name": "polaris-sdk",
   "version": "0.1.0",
-  "description": "Client SDK for interacting with the PowerTrade options AMM program",
+  "description": "Client SDK for interacting with the Polaris AMM-based options trading program on Solana",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
