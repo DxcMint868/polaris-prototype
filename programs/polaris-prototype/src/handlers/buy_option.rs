@@ -35,7 +35,7 @@ pub struct BuyOption<'info> {
         seeds = [
             PREFIX_OPTION_SERIES,
             pool.key().as_ref(),
-            quote.underlying_mint.as_ref(),
+            quote.underlying_asset_mint.as_ref(),
             &quote.strike_price.to_le_bytes(),
             &quote.expiry_timestamp.to_le_bytes(),
             &[quote.option_type],
@@ -92,7 +92,7 @@ pub struct BuyOption<'info> {
     pub buyer_pot: Account<'info, TokenAccount>,
 
     /// Underlying asset mint (e.g., ETH)
-    pub underlying_mint: Account<'info, Mint>,
+    pub underlying_asset_mint: Account<'info, Mint>,
 
     #[account(mut)]
     pub buyer: Signer<'info>,
@@ -120,7 +120,7 @@ pub fn process(ctx: Context<BuyOption>, quote: OffchainQuote) -> Result<()> {
 
     // 2. Verify underlying mint matches
     require!(
-        quote.underlying_mint == ctx.accounts.underlying_mint.key(),
+        quote.underlying_asset_mint == ctx.accounts.underlying_asset_mint.key(),
         TokenError::InvalidMint
     );
 

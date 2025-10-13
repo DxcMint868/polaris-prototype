@@ -104,7 +104,7 @@ describe("verify_quote_signature", () => {
     return {
       version: DEFAULT_QUOTE_VERSION,
       buyer: admin,
-      underlyingMint: usdcMint,
+      underlyingAssetMint: usdcMint,
       strikePrice: new BN(100_000_000),
       expiryTimestamp: new BN(now + 3600),
       optionType: 0,

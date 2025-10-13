@@ -25,14 +25,14 @@ pub mod polaris_prototype {
     /// Create a new option series (strike/expiry combination)
     pub fn create_option_series(
         ctx: Context<CreateOptionSeries>,
-        underlying_mint: Pubkey,
+        underlying_asset_mint: Pubkey,
         strike_price: u64,
         expiry_timestamp: i64,
         option_type: u8,
     ) -> Result<()> {
         handlers::create_option_series::process(
             ctx,
-            underlying_mint,
+            underlying_asset_mint,
             strike_price,
             expiry_timestamp,
             option_type,

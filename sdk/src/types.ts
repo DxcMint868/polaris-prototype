@@ -4,7 +4,7 @@ import { BN } from "@coral-xyz/anchor";
 export interface OffchainQuote {
   version: number;
   buyer: PublicKey;
-  underlyingMint: PublicKey;
+  underlyingAssetMint: PublicKey;
   strikePrice: BN;
   expiryTimestamp: BN;
   optionType: number;

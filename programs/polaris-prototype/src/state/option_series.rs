@@ -18,7 +18,7 @@ impl OptionType {
 
 /// OptionSeries: defines a unique option contract by the following quartet: (underlying, strike, expiry, type).
 /// Each series has its own POT (PowerOption Token) SPL mint.
-/// PDA seeds: [OPTION_SERIES_SEED, pool.key(), underlying_mint, strike_bytes, expiry_bytes, type_byte]
+/// PDA seeds: [PREFIX_OPTION_SERIES, pool.key(), underlying_asset_mint, strike_bytes, expiry_bytes, type_byte]
 #[account]
 #[derive(Debug)]
 pub struct OptionSeries {

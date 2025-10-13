@@ -7,7 +7,7 @@ use crate::errors::{LiquidityError, TokenError, TradingError};
 use crate::state::{OptionSeries, OptionType, Pool};
 
 #[derive(Accounts)]
-#[instruction(underlying_mint: Pubkey, strike_price: u64, expiry_timestamp: i64, option_type: u8)]
+#[instruction(underlying_asset_mint: Pubkey, strike_price: u64, expiry_timestamp: i64, option_type: u8)]
 pub struct CreateOptionSeries<'info> {
     #[account(
         seeds = [PREFIX_POOL, pool.admin.as_ref(), pool.usdc_mint.as_ref()],
@@ -23,7 +23,7 @@ pub struct CreateOptionSeries<'info> {
         seeds = [
             PREFIX_OPTION_SERIES,
             pool.key().as_ref(),
-            underlying_mint.as_ref(),
+            underlying_asset_mint.key().as_ref(),
             &strike_price.to_le_bytes(),
             &expiry_timestamp.to_le_bytes(),
             &[option_type],
@@ -46,7 +46,7 @@ pub struct CreateOptionSeries<'info> {
     pub pot_mint: Account<'info, Mint>,
 
     /// Underlying asset mint (e.g., ETH, SOL)
-    pub underlying_mint_account: Account<'info, Mint>,
+    pub underlying_asset_mint: Account<'info, Mint>,
 
     #[account(mut)]
     pub payer: Signer<'info>,
@@ -58,7 +58,7 @@ pub struct CreateOptionSeries<'info> {
 
 pub fn process(
     ctx: Context<CreateOptionSeries>,
-    underlying_mint: Pubkey,
+    underlying_asset_mint: Pubkey,
     strike_price: u64,
     expiry_timestamp: i64,
     option_type: u8,
@@ -69,7 +69,7 @@ pub fn process(
 
     // Validate inputs
     require!(
-        underlying_mint == ctx.accounts.underlying_mint_account.key(),
+        underlying_asset_mint == ctx.accounts.underlying_asset_mint.key(),
         TokenError::InvalidMint
     );
 
@@ -87,7 +87,7 @@ pub fn process(
 
     // Initialize series
     option_series.pool = pool.key();
-    option_series.underlying_asset_mint = underlying_mint;
+    option_series.underlying_asset_mint = underlying_asset_mint;
     option_series.quote_asset_mint = pool.usdc_mint;
     option_series.strike_price = strike_price;
     option_series.expiry_timestamp = expiry_timestamp;

@@ -13,7 +13,7 @@ pub struct OffchainQuote {
     pub buyer: Pubkey,
 
     /// Underlying asset mint (e.g., ETH) the option references.
-    pub underlying_mint: Pubkey,
+    pub underlying_asset_mint: Pubkey,
 
     /// Strike price denominated in micro-USDC per underlying unit (1 USDC = 1_000_000).
     pub strike_price: u64,
@@ -55,9 +55,8 @@ impl OffchainQuote {
         let mut quote = self.clone();
         quote.signature = [0u8; 64];
 
-        let mut data = Vec::new();
-        quote
-            .serialize(&mut data)
+        let data = quote
+            .try_to_vec()
             .map_err(|_| QuoteError::InvalidQuoteData)?;
 
         Ok(keccak::hash(&data).to_bytes())
