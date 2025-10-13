@@ -1,0 +1,33 @@
+{
+  "name": "@powertrade/options-amm-sdk",
+  "version": "0.1.0",
+  "description": "Client SDK for interacting with the PowerTrade options AMM program",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "lint": "prettier src/**/*.ts --check",
+    "lint:fix": "prettier src/**/*.ts --write"
+  },
+  "keywords": [
+    "solana",
+    "anchor",
+    "options",
+    "amm",
+    "sdk"
+  ],
+  "author": "PowerTrade",
+  "license": "ISC",
+  "peerDependencies": {
+    "@coral-xyz/anchor": "^0.31.1"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.4.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.5",
+    "typescript": "^5.7.3"
+  }
+}
