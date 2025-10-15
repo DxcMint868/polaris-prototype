@@ -132,7 +132,7 @@ pub fn process(ctx: Context<BuyOption>, quote: OffchainQuote) -> Result<()> {
 
     // 5. Verify nonce is fresh for quote_authority (prevents replay)
     require!(
-        quote.nonce > quote_authority.last_nonce,
+        quote.nonce == quote_authority.last_nonce + 1,
         QuoteError::NonceAlreadyUsed
     );
 

@@ -20,8 +20,8 @@ pub enum QuoteError {
     #[msg("Quote data is invalid or inconsistent")]
     InvalidQuoteData,
 
-    #[msg("Missing Ed25519 instruction for signature verification")]
-    MissingEd25519Instruction,
+    // #[msg("Missing Ed25519 instruction for signature verification")]
+    // MissingEd25519Instruction,
 }
 
 // ==================== Trading & Validation Errors ====================

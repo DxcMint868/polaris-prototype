@@ -2,7 +2,7 @@ use anchor_lang::prelude::*;
 
 /// QuoteAuthority: stores the off-chain pricing signer's public key and nonce tracking.
 /// The off-chain service signs quotes; the program verifies signatures and prevents replay.
-/// PDA seeds: [b"quote_authority"]
+/// PDA seeds: [PREFIX_QUOTE_AUTHORITY]
 #[account]
 #[derive(Debug)]
 pub struct QuoteAuthority {

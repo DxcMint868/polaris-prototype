@@ -1,6 +1,9 @@
 use crate::errors::QuoteError;
 use anchor_lang::prelude::*;
 use brine_ed25519::sig_verify;
+use hex;
+use base64;
+
 
 /// Off-chain quote payload signed by the quote authority.
 /// This struct is serialized into instruction data for buy_option.
@@ -49,7 +52,7 @@ pub struct OffchainQuote {
 impl OffchainQuote {
     /// Hash the quote for signature verification (Keccak-256 over serialized bytes).
     /// The signature field is zeroed before hashing to avoid self-referential data.
-    pub fn message_digest(&self) -> Result<[u8; 32]> {
+    pub fn compute_message_digest(&self) -> Result<[u8; 32]> {
         use anchor_lang::solana_program::keccak;
 
         let mut quote = self.clone();
