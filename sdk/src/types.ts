@@ -14,7 +14,7 @@ export interface OffchainQuote {
   greeksDeltaBps: BN;
   timestamp: BN;
   nonce: BN;
-  signature: number[];
+  signature: Uint8Array | number[];
 }
 
 export type OffchainQuoteInput = Omit<OffchainQuote, "signature"> & {

@@ -1,0 +1,2333 @@
+{
+  "address": "HdC6LZCzYPrvj2yT23VneD49jN1mMffKHPDoy4EyMMbs",
+  "metadata": {
+    "name": "polaris_prototype",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Proof of concept for AMM-based options trading platform"
+  },
+  "instructions": [
+    {
+      "name": "add_liquidity",
+      "docs": [
+        "Add liquidity to the pool and receive LP tokens"
+      ],
+      "discriminator": [
+        181,
+        157,
+        89,
+        67,
+        143,
+        182,
+        52,
+        72
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provider_usdc",
+          "docs": [
+            "Provider's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "provider_lp",
+          "docs": [
+            "Provider's LP token account (will receive PLT)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "liquidity_provider",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  118,
+                  105,
+                  100,
+                  101,
+                  114,
+                  95,
+                  99,
+                  111,
+                  111,
+                  108,
+                  100,
+                  111,
+                  119,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provider",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "buy_option",
+      "docs": [
+        "Buy an option using an off-chain signed quote"
+      ],
+      "discriminator": [
+        242,
+        253,
+        221,
+        183,
+        67,
+        244,
+        140,
+        119
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "quote_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  113,
+                  117,
+                  111,
+                  116,
+                  101,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "option_series",
+          "docs": [
+            "Option series account (must be created separately via create_option_series)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "option_token_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  116,
+                  105,
+                  111,
+                  110,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "option_series"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  116,
+                  105,
+                  111,
+                  110,
+                  95,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "option_series"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer_usdc",
+          "docs": [
+            "Buyer's USDC account (pays premium)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "buyer_pot",
+          "docs": [
+            "Buyer's POT token account (receives option tokens)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "underlying_asset_mint",
+          "docs": [
+            "Underlying asset mint (e.g., ETH)"
+          ]
+        },
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "quote",
+          "type": {
+            "defined": {
+              "name": "OffchainQuote"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_option_series",
+      "docs": [
+        "Create a new option series (strike/expiry combination)"
+      ],
+      "discriminator": [
+        18,
+        225,
+        32,
+        11,
+        30,
+        176,
+        161,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "option_series",
+          "writable": true
+        },
+        {
+          "name": "pot_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "option_series"
+              }
+            ]
+          }
+        },
+        {
+          "name": "underlying_asset_mint",
+          "docs": [
+            "Underlying asset mint (e.g., ETH, SOL)"
+          ]
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "underlying_asset_mint",
+          "type": "pubkey"
+        },
+        {
+          "name": "strike_price",
+          "type": "u64"
+        },
+        {
+          "name": "expiry_timestamp",
+          "type": "i64"
+        },
+        {
+          "name": "option_type",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "exercise_option",
+      "docs": [
+        "Exercise (settle) an option at expiry"
+      ],
+      "discriminator": [
+        231,
+        98,
+        131,
+        183,
+        245,
+        93,
+        122,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "option_series",
+          "writable": true
+        },
+        {
+          "name": "option_token_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  116,
+                  105,
+                  111,
+                  110,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "option_series"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  116,
+                  105,
+                  111,
+                  110,
+                  95,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "option_series"
+              },
+              {
+                "kind": "account",
+                "path": "position.owner",
+                "account": "OptionPosition"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_option_token",
+          "docs": [
+            "Owner's PowerOption Token (POT) account (will burn tokens)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "owner_usdc",
+          "docs": [
+            "Owner's USDC account (receives payout)"
+          ],
+          "writable": true
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "settlement_price",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "initialize_pool",
+      "docs": [
+        "Initialize a new liquidity pool"
+      ],
+      "discriminator": [
+        95,
+        180,
+        10,
+        172,
+        84,
+        174,
+        232,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              },
+              {
+                "kind": "account",
+                "path": "usdc_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "quote_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  113,
+                  117,
+                  111,
+                  116,
+                  101,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint"
+          ]
+        },
+        {
+          "name": "treasury",
+          "docs": [
+            "Treasury wallet for fee collection"
+          ]
+        },
+        {
+          "name": "operations",
+          "docs": [
+            "Operations wallet for fee collection"
+          ]
+        },
+        {
+          "name": "quote_signer",
+          "docs": [
+            "Off-chain quote signer public key"
+          ]
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "remove_liquidity",
+      "docs": [
+        "Remove liquidity after cooldown period (single-transaction withdraw)"
+      ],
+      "discriminator": [
+        80,
+        85,
+        209,
+        72,
+        24,
+        206,
+        177,
+        108
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  116,
+                  111,
+                  107,
+                  101,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provider_cooldown",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  118,
+                  105,
+                  100,
+                  101,
+                  114,
+                  95,
+                  99,
+                  111,
+                  111,
+                  108,
+                  100,
+                  111,
+                  119,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              },
+              {
+                "kind": "account",
+                "path": "provider"
+              }
+            ]
+          }
+        },
+        {
+          "name": "provider_lp",
+          "docs": [
+            "Provider's LP token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "provider_usdc",
+          "docs": [
+            "Provider's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "provider",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "lp_shares",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "toggle_pause",
+      "docs": [
+        "Toggle pool pause state (admin only)"
+      ],
+      "discriminator": [
+        238,
+        237,
+        206,
+        27,
+        255,
+        95,
+        123,
+        229
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_quote_authority",
+      "docs": [
+        "Update quote authority signer (admin only)"
+      ],
+      "discriminator": [
+        71,
+        241,
+        77,
+        194,
+        96,
+        132,
+        45,
+        149
+      ],
+      "accounts": [
+        {
+          "name": "quote_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  113,
+                  117,
+                  111,
+                  116,
+                  101,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "new_signer",
+          "docs": [
+            "New signer public key"
+          ]
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "verify_quote_signature",
+      "docs": [
+        "Test verify_quote_signature function"
+      ],
+      "discriminator": [
+        237,
+        161,
+        152,
+        80,
+        41,
+        53,
+        64,
+        227
+      ],
+      "accounts": [
+        {
+          "name": "quote_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  113,
+                  117,
+                  111,
+                  116,
+                  101,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "quote",
+          "type": {
+            "defined": {
+              "name": "OffchainQuote"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_fees",
+      "docs": [
+        "Withdraw accumulated fees to treasury/operations (admin only)"
+      ],
+      "discriminator": [
+        198,
+        212,
+        171,
+        109,
+        144,
+        215,
+        174,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "pool",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool.admin",
+                "account": "Pool"
+              },
+              {
+                "kind": "account",
+                "path": "pool.usdc_mint",
+                "account": "Pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "pool_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pool"
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury_usdc",
+          "docs": [
+            "Treasury USDC account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "operations_usdc",
+          "docs": [
+            "Operations USDC account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LiquidityProvider",
+      "discriminator": [
+        219,
+        241,
+        238,
+        133,
+        56,
+        225,
+        229,
+        191
+      ]
+    },
+    {
+      "name": "OptionPosition",
+      "discriminator": [
+        212,
+        247,
+        167,
+        73,
+        56,
+        224,
+        204,
+        102
+      ]
+    },
+    {
+      "name": "OptionSeries",
+      "discriminator": [
+        133,
+        216,
+        220,
+        240,
+        189,
+        120,
+        149,
+        116
+      ]
+    },
+    {
+      "name": "Pool",
+      "discriminator": [
+        241,
+        154,
+        109,
+        4,
+        17,
+        177,
+        109,
+        188
+      ]
+    },
+    {
+      "name": "QuoteAuthority",
+      "discriminator": [
+        53,
+        28,
+        134,
+        60,
+        216,
+        22,
+        167,
+        126
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "LiquidityAdded",
+      "discriminator": [
+        154,
+        26,
+        221,
+        108,
+        238,
+        64,
+        217,
+        161
+      ]
+    },
+    {
+      "name": "OptionCancelled",
+      "discriminator": [
+        200,
+        7,
+        36,
+        77,
+        69,
+        191,
+        174,
+        148
+      ]
+    },
+    {
+      "name": "OptionExcersized",
+      "discriminator": [
+        157,
+        7,
+        48,
+        186,
+        76,
+        155,
+        129,
+        147
+      ]
+    },
+    {
+      "name": "OptionPurchased",
+      "discriminator": [
+        9,
+        175,
+        211,
+        168,
+        31,
+        202,
+        39,
+        191
+      ]
+    },
+    {
+      "name": "PoolInitialized",
+      "discriminator": [
+        100,
+        118,
+        173,
+        87,
+        12,
+        198,
+        254,
+        229
+      ]
+    },
+    {
+      "name": "PoolPausedToggled",
+      "discriminator": [
+        146,
+        63,
+        167,
+        213,
+        168,
+        215,
+        225,
+        102
+      ]
+    },
+    {
+      "name": "QuoteAuthorityUpdated",
+      "discriminator": [
+        166,
+        183,
+        83,
+        150,
+        170,
+        177,
+        249,
+        71
+      ]
+    },
+    {
+      "name": "WithdrawalCompleted",
+      "discriminator": [
+        190,
+        43,
+        125,
+        91,
+        115,
+        50,
+        166,
+        172
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotExpired",
+      "msg": "Option has not yet expired"
+    },
+    {
+      "code": 6001,
+      "name": "Expired",
+      "msg": "Option has already expired and cannot be traded"
+    },
+    {
+      "code": 6002,
+      "name": "NotListed",
+      "msg": "Option series is not listed"
+    },
+    {
+      "code": 6003,
+      "name": "AlreadyExercised",
+      "msg": "Option has already been exercised"
+    },
+    {
+      "code": 6004,
+      "name": "OptionSeriesMismatch",
+      "msg": "Position does not match the option series"
+    },
+    {
+      "code": 6005,
+      "name": "StaleSettlementPrice",
+      "msg": "Settlement price is stale or unavailable"
+    },
+    {
+      "code": 6006,
+      "name": "OptionNotInTheMoney",
+      "msg": "Cannot settle option that is not in the money"
+    }
+  ],
+  "types": [
+    {
+      "name": "LiquidityAdded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "provider",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "lp_shares_minted",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityProvider",
+      "docs": [
+        "Liquidity provider tracker",
+        "PDA seeds: [PREFIX_PROVIDER_COOLDOWN, pool.key(), provider.key()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "provider",
+            "docs": [
+              "Provider address"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "docs": [
+              "Pool the provider interacts with"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "last_deposit_timestamp",
+            "docs": [
+              "Timestamp of the most recent deposit that reset the cooldown"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Reserved for future fields"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OffchainQuote",
+      "docs": [
+        "Off-chain quote payload signed by the quote authority.",
+        "This struct is serialized into instruction data for buy_option."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "docs": [
+              "Schema version for forward compatibility."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "buyer",
+            "docs": [
+              "Buyer (must match transaction signer)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "underlying_asset_mint",
+            "docs": [
+              "Underlying asset mint (e.g., ETH) the option references."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "strike_price",
+            "docs": [
+              "Strike price denominated in micro-USDC per underlying unit (1 USDC = 1_000_000)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "expiry_timestamp",
+            "docs": [
+              "Expiry timestamp as Unix seconds."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "option_type",
+            "docs": [
+              "Option type (0 = Call, 1 = Put)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "size",
+            "docs": [
+              "Size (number of option contracts, scaled by ORDER_SIZE_SCALE)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "premium",
+            "docs": [
+              "Premium the buyer will pay (scaled using PREMIUM_PRICE_SCALE / USDC decimals)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_payout",
+            "docs": [
+              "Off-chain estimated max payout in pool quote currency (USDC lamports)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "greeks_delta_bps",
+            "docs": [
+              "Option delta in basis points (1.0 == 100). Signed for puts (< 0)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "timestamp",
+            "docs": [
+              "Timestamp when the quote was generated (Unix seconds)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "nonce",
+            "docs": [
+              "Monotonic nonce used to prevent replay attacks."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "signature",
+            "docs": [
+              "Ed25519 signature over the serialized quote data"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "series",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "premium_forfeited",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionExcersized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "series",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "payout",
+            "type": "u64"
+          },
+          {
+            "name": "settlement_price",
+            "type": "u128"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionPosition",
+      "docs": [
+        "Position: represents a trader's open option position",
+        "Each position corresponds to POT tokens held by the trader",
+        "PDA seeds: [b\"position\", series.key(), owner.key()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Owner of this position"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "series",
+            "docs": [
+              "PDA of OptionSeries this position belongs to"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "docs": [
+              "PDA of Pool that issued that underwrite the option position"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "order_size",
+            "docs": [
+              "Size: number of option contracts (scaled by ORDER_SIZE_SCALE)",
+              "Example: 1.5 contracts = 1_500_000"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "premium_paid",
+            "docs": [
+              "Premium paid when opening the position (micro-USDC)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "open_timestamp",
+            "docs": [
+              "The timestamp when position was opened"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "is_exercised",
+            "docs": [
+              "Whether the position has been exercised"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "exercise_timestamp",
+            "docs": [
+              "Exercise timestamp (if exercised)"
+            ],
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "max_payout_estimate",
+            "docs": [
+              "Estimated maximum payout reserved for this position (USDC)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "payout_usdc_amount",
+            "docs": [
+              "Payout received at settlement (USDC, 0 if OTM)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Reserved for future fields"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionPurchased",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "series",
+            "type": "pubkey"
+          },
+          {
+            "name": "position",
+            "type": "pubkey"
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "strike",
+            "type": "u64"
+          },
+          {
+            "name": "expiry",
+            "type": "i64"
+          },
+          {
+            "name": "option_type",
+            "type": "u8"
+          },
+          {
+            "name": "premium_paid",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionSeries",
+      "docs": [
+        "OptionSeries: defines a unique option contract by the following quartet: (underlying, strike, expiry, type).",
+        "Each series has its own POT (PowerOption Token) SPL mint.",
+        "PDA seeds: [PREFIX_OPTION_SERIES, pool.key(), underlying_asset_mint, strike_bytes, expiry_bytes, type_byte]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "docs": [
+              "Pool that underwrites this option series"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "underlying_asset_mint",
+            "docs": [
+              "Underlying asset (base) mint (e.g., ETH, BTC, TRUMP)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_asset_mint",
+            "docs": [
+              "Quote asset mint (USDC) - inherited from pool but stored for validation"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "spot_price_at_expiry",
+            "docs": [
+              "Spot price of the underlying asset at expiry"
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "strike_price",
+            "docs": [
+              "Strike price denominated in micro-USDC per underlying unit (1 USDC = 1_000_000)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "expiry_timestamp",
+            "docs": [
+              "Expiry timestamp (Unix seconds)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "option_type",
+            "docs": [
+              "Option type (Call or Put)"
+            ],
+            "type": {
+              "defined": {
+                "name": "OptionType"
+              }
+            }
+          },
+          {
+            "name": "option_token_mint",
+            "docs": [
+              "SPL mint for PowerOption Token (POT) representing long positions"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "option_token_supply",
+            "docs": [
+              "Total PowerOption Token (POT) supply minted (each POT = 1 unit of the option, scaled by ORDER_SIZE_SCALE)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "is_listed",
+            "docs": [
+              "Whether this series is still listed for trading"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Reserved space for future potential update"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionType",
+      "docs": [
+        "Option type: Call or Put"
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Call"
+          },
+          {
+            "name": "Put"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pool",
+      "docs": [
+        "Pool: central liquidity vault where LPs stake USDC to underwrite options.",
+        "PDA seeds: [b\"pool\", admin.key(), usdc_mint.key()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Admin/owner of the pool"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "docs": [
+              "USDC mint (quote currency for all options)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "docs": [
+              "Pool's USDC vault (PDA token account)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_mint",
+            "docs": [
+              "LP token mint (PowerLP Token = PLT)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "total_liquidity",
+            "docs": [
+              "Total liquidity deposited (USDC, in lamports with 6 decimals typically)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_lp_shares",
+            "docs": [
+              "Total LP shares minted (PLT supply)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reserved_collateral",
+            "docs": [
+              "Total collateral reserved for outstanding options (in USDC amount)",
+              "This tracks how much of total_liquidity is locked for potential payouts"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "accumulated_fees",
+            "docs": [
+              "Accumulated fees in pool (80% of premiums)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "treasury_fees",
+            "docs": [
+              "Treasury accumulated fees (10% of premiums)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "operations_fees",
+            "docs": [
+              "Operations accumulated fees (10% of premiums)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Treasury wallet"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "operations",
+            "docs": [
+              "Operations wallet"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "cooldown_period",
+            "docs": [
+              "Cooldown period for withdrawals (seconds, default 7 days)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "paused",
+            "docs": [
+              "Whether pool is paused (emergency stop)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Reserved for future fields"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolPausedToggled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteAuthority",
+      "docs": [
+        "QuoteAuthority: stores the off-chain pricing signer's public key and nonce tracking.",
+        "The off-chain service signs quotes; the program verifies signatures and prevents replay.",
+        "PDA seeds: [PREFIX_QUOTE_AUTHORITY]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Admin who can update the signer"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "signer",
+            "docs": [
+              "Current off-chain signer's public key"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "last_nonce",
+            "docs": [
+              "Last used nonce (incremental, to prevent replay)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Reserved for future use"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "QuoteAuthorityUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "provider",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_shares_burned",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

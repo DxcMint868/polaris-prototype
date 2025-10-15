@@ -3,6 +3,8 @@ import { PublicKey } from "@solana/web3.js";
 export const PROGRAM_ID = new PublicKey(
   "HdC6LZCzYPrvj2yT23VneD49jN1mMffKHPDoy4EyMMbs"
 );
+// Raw program id string exported for convenience
+export const POLARIS_PROGRAM_ID = "HdC6LZCzYPrvj2yT23VneD49jN1mMffKHPDoy4EyMMbs";
 
 export const PREFIX_POOL = Buffer.from("pool");
 export const PREFIX_LP_TOKEN_MINT = Buffer.from("lp_token_mint");

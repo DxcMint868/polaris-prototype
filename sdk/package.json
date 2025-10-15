@@ -4,7 +4,11 @@
   "description": "Client SDK for interacting with the Polaris AMM-based options trading program on Solana",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "prebuild": "mkdir -p src/idl && cp ../target/idl/polaris_prototype.json src/idl/polaris_prototype.json || true",
     "build": "tsc -p tsconfig.json",
     "clean": "rimraf dist",
     "lint": "prettier src/**/*.ts --check",
@@ -27,6 +31,7 @@
     "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
+    "@types/bs58": "^5.0.0",
     "rimraf": "^5.0.5",
     "typescript": "^5.7.3"
   }
